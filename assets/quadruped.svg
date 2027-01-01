@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 210" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>四足机器人步态示意图</title>
+  <style>
+    svg { color: #244665; --accent: #087e83; --plate: #edf4f8; --shade: #b8ccda; --far: #7895ae; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #c2d8eb; --accent: #5acac2; --plate: #192e42; --shade: #35536a; --far: #799ab6; }
+    }
+    .frame { stroke: currentColor; stroke-width: 3; }
+    .detail { stroke: currentColor; stroke-width: 2; }
+    .motion { stroke: var(--accent); stroke-width: 2; }
+  </style>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="currentColor" opacity=".24"/>
+    </pattern>
+    <g id="motor">
+      <circle r="16" class="frame" fill="var(--plate)"/>
+      <circle r="10" class="detail" fill="var(--shade)"/>
+      <circle r="4" fill="var(--accent)"/>
+    </g>
+    <g id="knee">
+      <circle r="9" class="frame" fill="var(--plate)"/>
+      <circle r="3.5" fill="currentColor"/>
+    </g>
+  </defs>
+
+  <rect x="15" y="12" width="310" height="178" fill="url(#grid)"/>
+  <g class="detail" opacity=".35">
+    <path d="M21 182H319"/>
+    <path d="M102 18V191M236 18V191M27 62H302" stroke-width="1.5" stroke-dasharray="6 6"/>
+  </g>
+  <g class="motion">
+    <path d="M53 178Q110 128 160 178M179 178Q228 128 282 178" stroke-dasharray="4 6"/>
+    <path d="M41 182H65M270 182H294" stroke-width="4"/>
+  </g>
+
+  <!-- The far pair of legs is offset in phase from the near pair. -->
+  <g stroke="var(--far)" fill="var(--far)">
+    <path d="M102 62L42 105M236 62L173 99" stroke-width="15"/>
+    <path d="M42 105L53 176M173 99L195 166" stroke-width="8"/>
+    <circle cx="53" cy="176" r="5"/>
+    <circle cx="195" cy="166" r="5"/>
+    <path d="M42 105h0M173 99h0" stroke="var(--plate)" stroke-width="6"/>
+  </g>
+
+  <!-- Chassis and forward-facing sensor. -->
+  <path d="M248 41H266L279 52V66L270 74H247Z" class="frame" fill="var(--shade)"/>
+  <path d="M279 54V63" stroke="var(--accent)" stroke-width="6"/>
+  <path d="M80 59V44L92 34H243L256 45V65L245 75H95Z" class="frame" fill="var(--plate)"/>
+  <path d="M120 37L138 55H199L218 37M126 72V65H211V72" class="detail" fill="var(--shade)"/>
+  <path d="M148 44H185" stroke="var(--accent)" stroke-width="4"/>
+  <path d="M94 28H119M218 28H243" class="detail"/>
+
+  <!-- Proximal and distal links. -->
+  <g class="frame" fill="var(--plate)">
+    <path d="M89 57L66 126L82 132L115 67ZM222 60L215 133L233 135L250 64Z"/>
+    <path d="M70 135L142 157L145 150L77 122ZM219 140L280 181L285 175L229 128Z" fill="var(--shade)"/>
+  </g>
+  <path d="M95 81L82 109M232 82L227 113" class="motion"/>
+  <use href="#motor" x="102" y="62"/>
+  <use href="#motor" x="236" y="62"/>
+  <use href="#knee" x="74" y="129"/>
+  <use href="#knee" x="224" y="134"/>
+  <circle cx="144" cy="153" r="6" fill="currentColor"/>
+  <circle cx="282" cy="177" r="6" fill="currentColor"/>
+</svg>
